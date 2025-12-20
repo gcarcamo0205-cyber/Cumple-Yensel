@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz cumpleaños 🎂</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      display: flex;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: 40px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* ===== TARJETA ===== */
+    .card {
+      background: rgba(255,255,255,0.95);
+      color: #000;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: appear 1.5s ease;
+      margin-bottom: 120px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #aaa;
+      color: white;
+      font-size: 16px;
+      cursor: not-allowed;
+    }
+
+    button.active {
+      background: #c97a91;
+      cursor: pointer;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    /* ===== TEXTO DESEO ===== */
+    .wish {
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 1s ease;
+      opacity: 0.85;
+    }
+
+    .wish.show {
+      opacity: 1;
+    }
+
+    /* ===== PASTEL ===== */
+    .cake {
+      position: relative;
+      width: 200px;
+      margin: 40px auto 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .plate {
+      width: 220px;
+      height: 20px;
+      background: #444;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -10px;
+      left: -10px;
+    }
+
+    .layer {
+      width: 200px;
+      height: 50px;
+      border-radius: 10px;
+      position: absolute;
+      left: 0;
+    }
+
+    .layer-bottom { bottom: 0; background: #f2b6c6; }
+    .layer-middle { bottom: 45px; background: #e8a1b8; }
+    .layer-top { bottom: 90px; background: #d98aa6; }
+
+    .icing {
+      width: 200px;
+      height: 20px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      position: absolute;
+      bottom: 130px;
+    }
+
+    .candle {
+      width: 10px;
+      height: 40px;
+      background: #eee;
+      position: absolute;
+      bottom: 150px;
+      left: 95px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .flame {
+      width: 12px;
+      height: 20px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: -18px;
+      left: -1px;
+      animation: flame 0.4s infinite alternate;
+      box-shadow: 0 0 6px rgba(255,170,90,0.6);
+    }
+
+    @keyframes flame {
+      from { transform: scale(1) rotate(-2deg); opacity: 0.8; }
+      to { transform: scale(1.05) rotate(2deg); opacity: 1; }
+    }
+
+    .off { display: none; }
+
+    /* ===== HUMO ===== */
+    .smoke {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(200,200,200,0.6);
+      border-radius: 50%;
+      top: -20px;
+      left: -5px;
+      animation: smoke 2s ease-out forwards;
+    }
+
+    @keyframes smoke {
+      0% { transform: translateY(0) scale(1); opacity: 0.6; }
+      100% { transform: translateY(-40px) scale(2); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- CARTA -->
+  <div class="card">
+    <h2>Feliz Cumpleaños, Yensel 🎉</h2>
+
+    <p>Hoy es tu día y quería recordarte lo especial que sos.</p>
+    <p>Gracias por tu energía, tus risas y por hacer bonitos los momentos simples.</p>
+    <p>Que este nuevo año te regale calma, alegría y muchas sonrisas.</p>
+
+    <strong>— Tilin ;P</strong><br>
+
+    <button id="musicBtn" onclick="playMusic()">🎶 Escuchar canción</button>
+    <div class="hint">(primero apagá la vela)</div>
+  </div>
+
+  <!-- MENSAJE DESEO -->
+  <div class="wish" id="wishText">✨ Pedí un deseo ✨</div>
+
+  <!-- PASTEL -->
+  <div class="cake">
+    <div class="plate"></div>
+    <div class="layer layer-bottom"></div>
+    <div class="layer layer-middle"></div>
+    <div class="layer layer-top"></div>
+    <div class="icing"></div>
+
+    <div class="candle" onclick="blowCandle()">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- AUDIOS -->
+<audio id="birthday" src="happybirthday.mp3"></audio>
+<audio id="track1" src="sparks.mp3"></audio>
+<audio id="track2" src="sweet.mp3"></audio>
+<audio id="track3" src="apocalypse.mp3"></audio>
+
+<script>
+  let candleOff = false;
+  let musicStarted = false;
+
+  const birthday = document.getElementById("birthday");
+  const track1 = document.getElementById("track1");
+  const track2 = document.getElementById("track2");
+  const track3 = document.getElementById("track3");
+  const btn = document.getElementById("musicBtn");
+
+  function blowCandle() {
+    if (candleOff) return;
+    candleOff = true;
+
+    document.getElementById("flame").classList.add("off");
+
+    const smoke = document.createElement("div");
+    smoke.className = "smoke";
+    document.querySelector(".candle").appendChild(smoke);
+
+    document.getElementById("wishText").classList.add("show");
+
+    btn.classList.add("active");
+    btn.style.cursor = "pointer";
+  }
+
+  function playMusic() {
+    if (!candleOff || musicStarted) return;
+    musicStarted = true;
+
+    btn.classList.remove("active");
+    btn.style.cursor = "default";
+
+    birthday.volume = 0.6;
+    track1.volume = 0.45;
+    track2.volume = 0.45;
+    track3.volume = 0.45;
+
+    birthday.play();
+
+    birthday.onended = () => {
+      btn.innerText = "🌙 Dulces sueños";
+      track1.play();
+    };
+
+    track1.onended = () => track2.play();
+    track2.onended = () => track3.play();
+  }
+</script>
+
+</body>
+</html>
